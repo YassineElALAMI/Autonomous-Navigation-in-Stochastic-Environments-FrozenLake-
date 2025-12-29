@@ -1,67 +1,18 @@
 # FrozenLake RL Playground
 
-Reinforcement Learning implementations (tabular) on a custom FrozenLake map using Gymnasium. Supports:
-- Q-Learning (Off-policy TD control)
-- SARSA (On-policy TD control)
-- Monte Carlo (First-Visit)
-- Monte Carlo (Epsilon-Soft)
-- Monte Carlo (Exploring Starts)
-
-Saved policies ("brains") are stored as `.npy` NumPy arrays for later simulation and visualization.
-
----
-## Repository Structure
-```
-algorithms.py      # Agent class + all training algorithms and helpers
-config.py          # Hyperparameters and custom map definition (CUSTOM_MAP)
-main.py            # Interactive menu (train, watch, visualize arrows)
-requirements.txt   # Python dependencies
-README.md          # Documplentation
-Frozen_POLICYITER_Bdsi.ipynb  # (Optional) Notebook experimentation
-```
-
-### Key Files
-- `config.py`: Adjust map (`CUSTOM_MAP`), learning rates, epsilon schedule, episodes.
-- `algorithms.py`: Training loops. Adds Monte Carlo variants and reset logic with random starting positions.
-- `main.py`: Text UI for training/watching and visualizing greedy action arrows.
-
----
-## Python Environment Setup (Windows PowerShell)
-Create / activate virtual environment (already present if you followed earlier steps):
-```powershell
-python -m venv .venv
-& .\.venv\Scripts\Activate.ps1
-```
-Install dependencies:
-```powershell
-pip install -r requirements.txt
-```
-(If PowerShell execution policy blocks activation, run: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.)
-
-Run the application:
-```powershell
-## FrozenLake RL Playground
-
 [![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
 Lightweight repository of tabular Reinforcement Learning algorithms implemented on a custom FrozenLake environment (Gymnasium). The project provides training and visualization utilities, configurable maps, and saved policy arrays ("brains") for playback and inspection.
 
-Highlights:
-- Q-Learning (off-policy TD)
-- SARSA (on-policy TD)
-- Monte Carlo (First-Visit, Epsilon-Soft, Exploring Starts)
-- Easy custom map configuration via `config.py`
-- Save/load policy arrays (`.npy`) for quick evaluation and visualization
+## 🚀 Features
+- **Q-Learning**: Off-policy Temporal Difference control.
+- **SARSA**: On-policy Temporal Difference control.
+- **Monte Carlo**: First-Visit, Epsilon-Soft, and Exploring Starts methods.
+- **Custom Environments**: Easily define your own `FrozenLake` maps in `config.py`.
+- **Interactive CLI**: A simple menu in `main.py` to train, watch, and visualize agents.
+- **Policy Visualization**: Render the learned policy as a grid of arrows for intuitive analysis.
 
----
-**Features**
-- Training loops for common tabular RL algorithms
-- Epsilon decay and configurable hyperparameters
-- Interactive CLI to train, watch, and visualize learned policies
-- Policy visualization as arrow grids
-
----
-**Project structure**
+## 📂 Project Structure
 ```
 .
 ├── algorithms.py               # Agent and training algorithm implementations
@@ -78,89 +29,41 @@ Highlights:
 └── __pycache__/
 ```
 
----
-**Installation**
+## 🛠️ Installation
 
-Prerequisites:
-- Python 3.8+
-- `pip`
+### Prerequisites
+- Python 3.8 or higher
+- pip (Python package manager)
 
-Setup (Windows PowerShell):
+### Setup
+1.  **Clone the repository** (if you haven't already):
+    ```bash
+    git clone <your-repo-url>
+    cd RL
+    ```
+2.  **Create and activate a virtual environment**:
+    ```bash
+    # On Windows
+    python -m venv .venv
+    .venv\Scripts\activate
 
-```powershell
-python -m venv .venv
-& .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+    # On macOS/Linux
+    python3 -m venv .venv
+    source .venv/bin/activate
+    ```
+3.  **Install dependencies**:
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+## 🚦 Usage
+Run the main application from your terminal:
+```bash
+python main.py
 ```
+This will open an interactive menu where you can:
+- **Train** one of the RL algorithms.
+- **Watch** a trained agent play `FrozenLake`.
+- **Visualize** the learned policy as arrows on the grid.
 
-If PowerShell blocks activation, run: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
-
----
-**Quick Usage**
-
-Launch the interactive menu:
-
-```powershell
-& .\.venv\Scripts\python.exe main.py
-```
-
-Menu options let you: train algorithms (Q-Learning, SARSA, MC variants), watch saved policies, and visualize greedy-action arrows for a selected brain file.
-
-Example: to train Q-Learning, run `main.py` and choose the corresponding training option; the trained policy will be persisted as `brain_q_learning.npy`.
-
----
-**Configuration**
-- Edit `config.py` to change `EPISODES`, `LEARNING_RATE`, `GAMMA`, `EPSILON` schedule, and `CUSTOM_MAP`.
-- `CUSTOM_MAP` is a list of strings using characters: `S` (start), `F` (frozen/safe), `H` (hole/lose), `G` (goal/reward).
-
-Example map in `config.py`:
-```python
-CUSTOM_MAP = [
-    "SFFF",
-    "FHFH",
-    "FFFH",
-    "HFFG"
-]
-```
-
-Note: keep the map rectangular; increase `EPISODES` for larger or harder maps.
-
----
-**Saved policies**
-Trained policies are saved as NumPy arrays in the repository root (files prefixed with `brain_`). Load them with NumPy for evaluation or visualization.
-
-**Policy visualization**
-- The CLI can print an arrow grid where `← ↓ → ↑` denote the greedy action in each state. `●` marks holes, the goal, or unvisited states.
-
----
-**Troubleshooting**
-- `ModuleNotFoundError: gymnasium` → Install dependencies: `pip install -r requirements.txt`
-- No display when watching → Ensure a local desktop session; update `pygame` if applicable.
-- Agent never reaches goal → Verify `CUSTOM_MAP` and increase `EPISODES` or adjust exploration.
-
----
-**Extending this project**
-- Add Double Q-Learning or Expected SARSA
-- Implement function approximation (tile-coding, linear models)
-- Add learning curves plotting and saved training logs
-
----
-**Contributing**
-Contributions welcome. Suggested workflow:
-1. Fork the repo
-2. Create a branch (`feature/your-feature`)
-3. Add tests / update docs
-4. Open a PR with a clear description
-
-Please follow PEP 8 and run the formatter (Black) before submitting changes.
-
----
-**License**
-This repository is provided for educational use. Add a `LICENSE` file (e.g., MIT) if you want to specify terms.
-
----
-If you'd like, I can also:
-- Add a short `examples/` notebook showing a training run and learning curve
-- Create a small `scripts/` folder to run common commands non-interactively
-
-Requested change applied to [README.md](README.md).
+The trained models (or "brains") are saved as `.npy` files in the root directory.
